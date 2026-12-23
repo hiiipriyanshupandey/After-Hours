@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>After Hours — Online Multiplayer Truth &amp; Dare with Live Chat</title>
+  <meta name="description" content="Play Truth &amp; Dare online with friends in real time. Explore deep, flirty, naughty 18+, wild, and couples decks with live room chat, bottle spinner, custom cards, and group voting." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='8' fill='%23151210'/%3E%3Cpath d='M18 5C12.5 5 8 9.5 8 15C8 18.8 10.2 22.1 13.4 23.7L12.4 30H23.6L22.6 23.7C25.8 22.1 28 18.8 28 15C28 9.5 23.5 5 18 5Z' stroke='%23E0C184' stroke-width='1.8'/%3E%3Ccircle cx='18' cy='14' r='3' stroke='%23E0C184' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-left" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-right" aria-hidden="true"></div>
+
+  <!-- Floating Reaction Layer -->
+  <div id="reaction-layer" class="reaction-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       VIEW 1: LANDING
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div id="view-landing" class="view active">
+    <header class="site-header">
+      <a href="/" class="brand-mark" id="logo-home">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 4C11.9 4 7 8.9 7 15C7 19.3 9.5 23.1 13.1 24.9L12 31.5H24L22.9 24.9C26.5 23.1 29 19.3 29 15C29 8.9 24.1 4 18 4Z" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="18" cy="14" r="3.4" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16.5 17L15.4 23H20.6L19.5 17" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M18 6.8C19.3 8.1 19.7 9.1 18 10.2C16.3 9.1 16.7 8.1 18 6.8Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">After Hours</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#decks-section" class="nav-link">Decks</a>
+        <a href="#how-section" class="nav-link">How It Works</a>
+        <span class="age-badge">18+</span>
+      </nav>
+    </header>
+
+    <main class="landing-main">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <p class="eyebrow">Multiplayer · Live Chat · 6 Curated Decks</p>
+          <h1 class="hero-title">Confessions made <em>after midnight.</em></h1>
+          <p class="hero-subtitle">
+            Host a private online table for friends. Spin the bottle, pull deep secrets or naughty 18+ dares, submit anonymous cards, and trade reactions in real-time chat.
+          </p>
+
+          <!-- Compact Entry Console -->
+          <div class="entry-panel" id="entry-panel">
+            <div class="entry-tabs" role="tablist" aria-label="Room entry mode">
+              <button type="button" class="entry-tab active" data-tab="create" id="tab-create" role="tab" aria-selected="true">Create Room</button>
+              <button type="button" class="entry-tab" data-tab="join" id="tab-join" role="tab" aria-selected="false">Join Room</button>
+            </div>
+
+            <form id="entry-form" class="entry-form" autocomplete="off">
+              <div class="field-row">
+                <label class="field-label" for="input-player-name">Your Display Name</label>
+                <input type="text" id="input-player-name" class="text-input" maxlength="22" placeholder="e.g. Aryan, Maya, Sam…" required />
+              </div>
+
+              <div class="field-row" id="row-room-name">
+                <label class="field-label" for="input-room-name">Table Name <span class="optional-tag">optional</span></label>
+                <input type="text" id="input-room-name" class="text-input" maxlength="36" placeholder="Friday Midnight Session" />
+              </div>
+
+              <div class="field-row hidden" id="row-room-code">
+                <label class="field-label" for="input-room-code">4-Letter Room Code</label>
+                <input type="text" id="input-room-code" class="text-input code-input" maxlength="6" placeholder="X7K2" />
+                <p id="room-preview-hint" class="field-hint hidden"></p>
+              </div>
+
+              <label class="checkbox-row" for="check-adult-confirm">
+                <input type="checkbox" id="check-adult-confirm" checked />
+                <span class="custom-check" aria-hidden="true"></span>
+                <span class="check-label">Unlock 18+ Naughty &amp; After Dark decks <small>(all players must be consenting adults)</small></span>
+              </label>
+
+              <div class="entry-actions">
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-entry-submit">
+                  <span id="btn-entry-text">Open Private Table</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="btn-demo-table">
+                  Try Demo Table
+                </button>
+              </div>
+              <p id="entry-error" class="form-error hidden" role="alert"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Preview of After Hours playing cards">
+          <div class="card-fan">
+            <div class="fan-card fan-left">
+              <img src="/assets/truth-back.jpg" alt="Emerald art-deco Truth card" />
+              <span class="fan-caption caption-truth">Truth</span>
+            </div>
+            <div class="fan-card fan-center">
+              <img src="/assets/card-back.jpg" alt="Velvet gold art-deco After Hours deck card" />
+            </div>
+            <div class="fan-card fan-right">
+              <img src="/assets/dare-back.jpg" alt="Crimson art-deco Dare card" />
+              <span class="fan-caption caption-dare">Dare</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deck Showcase -->
+      <section class="decks-section" id="decks-section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Curated Prompt Library</p>
+            <h2 class="section-title">Choose the mood of the room.</h2>
+          </div>
+          <p class="section-desc" id="deck-total-label">Mix decks freely inside your lobby — or write anonymous custom prompts mid-game.</p>
+        </div>
+
+        <div class="deck-grid" id="landing-deck-grid">
+          <!-- Populated dynamically from /api/meta -->
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="how-section" id="how-section">
+        <div class="how-item">
+          <span class="how-num">01</span>
+          <h3>Open a private table</h3>
+          <p>Spin up a room in two seconds with no sign-up required. You get a clean 4-letter code and shareable invite link.</p>
+        </div>
+        <div class="how-item">
+          <span class="how-num">02</span>
+          <h3>Tune heat &amp; decks</h3>
+          <p>Combine Deep confessions with Naughty, Wild, Couples, or After Dark 18+ prompts. Add anonymous dares secretly into the pile.</p>
+        </div>
+        <div class="how-item">
+          <span class="how-num">03</span>
+          <h3>Spin, reveal &amp; chat live</h3>
+          <p>The bottle lands on a friend, cards flip in sync across every screen, chat lights up with replies, and the room votes on every answer.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>After Hours</strong> — Crafted for consenting adults (18+ for Spicy &amp; After Dark decks). Play respectfully, skip anytime, no judgment.</p>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       VIEW 2: ROOM LOBBY
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div id="view-lobby" class="view">
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <div class="brand-compact">
+          <svg class="brand-icon-sm" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 4C11.9 4 7 8.9 7 15C7 19.3 9.5 23.1 13.1 24.9L12 31.5H24L22.9 24.9C26.5 23.1 29 19.3 29 15C29 8.9 24.1 4 18 4Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="18" cy="14" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span id="lobby-room-name" class="topbar-room-name">After Hours</span>
+        </div>
+        <button type="button" class="code-pill" id="btn-copy-code-lobby" title="Copy room code">
+          <span class="code-pill-label">CODE</span>
+          <span id="lobby-room-code" class="code-pill-value">----</span>
+        </button>
+        <button type="button" class="btn btn-subtle btn-sm" id="btn-copy-link-lobby">Copy Invite Link</button>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="btn btn-subtle btn-sm" id="btn-open-custom-lobby">+ Custom Card</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-leave-lobby">Leave</button>
+      </div>
+    </header>
+
+    <div class="workspace-split">
+      <main class="lobby-stage">
+        <!-- Players Roster -->
+        <section class="panel-block">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">At the Table <span id="lobby-player-count" class="count-chip">0</span></h2>
+              <p class="panel-sub">Share the code or invite link so friends can join from any device.</p>
+            </div>
+            <button type="button" class="btn btn-subtle btn-sm hidden" id="btn-add-bot">+ Add Demo Friend</button>
+          </div>
+          <div class="roster-grid" id="lobby-roster"></div>
+        </section>
+
+        <!-- Deck & Rules Controls -->
+        <section class="panel-block">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Decks &amp; Heat</h2>
+              <p class="panel-sub" id="lobby-settings-hint">Toggle categories to shape the night.</p>
+            </div>
+            <label class="switch-inline" for="toggle-adult-mode">
+              <span>18+ Adult Mode</span>
+              <input type="checkbox" id="toggle-adult-mode" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div class="lobby-deck-grid" id="lobby-deck-grid"></div>
+
+          <div class="settings-bar">
+            <div class="setting-group">
+              <span class="setting-label">Max Heat</span>
+              <div class="segmented" id="heat-selector">
+                <button type="button" class="seg-btn" data-heat="1">Mild</button>
+                <button type="button" class="seg-btn" data-heat="2">Warm</button>
+                <button type="button" class="seg-btn" data-heat="3">Spicy</button>
+                <button type="button" class="seg-btn active" data-heat="4">Inferno</button>
+              </div>
+            </div>
+            <div class="setting-group">
+              <span class="setting-label">Turn Style</span>
+              <div class="segmented" id="turnmode-selector">
+                <button type="button" class="seg-btn active" data-turnmode="spin">Spin Bottle</button>
+                <button type="button" class="seg-btn" data-turnmode="round_robin">Round Robin</button>
+                <button type="button" class="seg-btn" data-turnmode="random">Random</button>
+              </div>
+            </div>
+            <div class="setting-group">
+              <span class="setting-label">Card Timer</span>
+              <div class="segmented" id="timer-selector">
+                <button type="button" class="seg-btn" data-timer="0">Off</button>
+                <button type="button" class="seg-btn" data-timer="30">30s</button>
+                <button type="button" class="seg-btn active" data-timer="60">60s</button>
+                <button type="button" class="seg-btn" data-timer="90">90s</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Start Action -->
+        <div class="lobby-footer-cta">
+          <div class="cta-meta">
+            <span id="lobby-custom-count">0 custom cards in deck</span>
+            <span id="lobby-host-status">Waiting for host to deal…</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-start-game">Deal First Round</button>
+        </div>
+      </main>
+
+      <!-- Lobby Chat Sidebar -->
+      <aside class="chat-panel" id="chat-panel-lobby" aria-label="Room chat">
+        <div class="chat-header">
+          <h3 class="chat-title">Room Chat</h3>
+          <span class="online-indicator">Live</span>
+        </div>
+        <div class="chat-messages" id="lobby-chat-messages"></div>
+        <div class="typing-bar" id="lobby-typing-bar"></div>
+        <div class="quick-reactions" data-reaction-bar>
+          <button type="button" class="react-btn" data-emoji="🔥" title="Fire">🔥</button>
+          <button type="button" class="react-btn" data-emoji="😳" title="Blush">😳</button>
+          <button type="button" class="react-btn" data-emoji="😂" title="Laugh">😂</button>
+          <button type="button" class="react-btn" data-emoji="💀" title="Dead">💀</button>
+          <button type="button" class="react-btn" data-emoji="🥂" title="Cheers">🥂</button>
+          <button type="button" class="react-btn" data-emoji="👀" title="Eyes">👀</button>
+        </div>
+        <form class="chat-form" id="lobby-chat-form" autocomplete="off">
+          <input type="text" id="lobby-chat-input" class="chat-input" maxlength="450" placeholder="Break the ice in chat…" />
+          <button type="submit" class="btn-send" aria-label="Send message">Send</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       VIEW 3: ACTIVE GAME TABLE
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div id="view-game" class="view">
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <div class="brand-compact">
+          <svg class="brand-icon-sm" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 4C11.9 4 7 8.9 7 15C7 19.3 9.5 23.1 13.1 24.9L12 31.5H24L22.9 24.9C26.5 23.1 29 19.3 29 15C29 8.9 24.1 4 18 4Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="18" cy="14" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span class="topbar-room-name">After Hours</span>
+        </div>
+        <button type="button" class="code-pill" id="btn-copy-code-game" title="Copy room code">
+          <span id="game-room-code" class="code-pill-value">----</span>
+        </button>
+        <span class="round-chip" id="game-round-chip">Round 1</span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="btn btn-subtle btn-sm" id="btn-open-history">History</button>
+        <button type="button" class="btn btn-subtle btn-sm" id="btn-open-custom-game">+ Custom Card</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-sound" title="Toggle sound">Sound On</button>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-return-lobby">Lobby</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-leave-game">Leave</button>
+      </div>
+    </header>
+
+    <div class="workspace-split game-split">
+      <main class="table-stage">
+        <!-- Players Bar -->
+        <div class="players-strip" id="game-players-strip" aria-label="Players scoreboard"></div>
+
+        <!-- Center Arena -->
+        <div class="arena-center" id="arena-center">
+          <!-- PHASE: SPINNING THE BOTTLE -->
+          <section class="arena-phase hidden" id="phase-spinning">
+            <p class="phase-kicker">Spinning the bottle</p>
+            <div class="spinner-ring-wrap">
+              <div class="spinner-ring" id="spinner-ring">
+                <div class="spinner-seats" id="spinner-seats"></div>
+                <div class="bottle-pointer" id="bottle-pointer">
+                  <svg viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M35 16H45V56L56 80V152C56 160 49 166 40 166C31 166 24 160 24 152V80L35 56V16Z" fill="#1F1915" stroke="#C9A25E" stroke-width="2.4"/>
+                    <rect x="33" y="10" width="14" height="8" rx="2" fill="#C9A25E"/>
+                    <path d="M40 24L44 38H36L40 24Z" fill="#E0C184"/>
+                    <circle cx="40" cy="116" r="14" stroke="#C9A25E" stroke-width="1.4" stroke-dasharray="3 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <h2 class="phase-headline" id="spin-result-label">Choosing the next confession…</h2>
+          </section>
+
+          <!-- PHASE: PICKING TRUTH OR DARE -->
+          <section class="arena-phase hidden" id="phase-picking">
+            <p class="phase-kicker" id="picking-kicker">Your Turn</p>
+            <h2 class="phase-headline" id="picking-headline">Pick your poison.</h2>
+
+            <div class="category-focus-bar hidden" id="category-focus-bar">
+              <!-- Optional quick category filter chips for the active player -->
+            </div>
+
+            <div class="choice-cards-wrap" id="choice-cards-wrap">
+              <button type="button" class="choice-card choice-truth" id="btn-choose-truth">
+                <div class="choice-card-art">
+                  <img src="/assets/truth-back.jpg" alt="Truth card" />
+                </div>
+                <div class="choice-card-overlay">
+                  <span class="choice-type">Truth</span>
+                  <span class="choice-sub">Answer honestly</span>
+                </div>
+              </button>
+
+              <button type="button" class="choice-card choice-dare" id="btn-choose-dare">
+                <div class="choice-card-art">
+                  <img src="/assets/dare-back.jpg" alt="Dare card" />
+                </div>
+                <div class="choice-card-overlay">
+                  <span class="choice-type">Dare</span>
+                  <span class="choice-sub">Prove your nerve</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="picking-actions" id="picking-actions">
+              <button type="button" class="btn btn-subtle" id="btn-choose-surprise">Surprise Me</button>
+            </div>
+
+            <div class="waiting-card-state hidden" id="waiting-other-pick">
+              <div class="waiting-art">
+                <img src="/assets/card-back.jpg" alt="Card waiting" />
+              </div>
+              <p class="waiting-text" id="waiting-other-text">Waiting for player to choose…</p>
+            </div>
+          </section>
+
+          <!-- PHASE: ACTIVE CARD REVEALED -->
+          <section class="arena-phase hidden" id="phase-card">
+            <div class="active-card-wrapper">
+              <article class="revealed-card" id="revealed-card">
+                <div class="revealed-card-top">
+                  <div class="card-badges">
+                    <span class="card-type-stamp" id="card-type-stamp">TRUTH</span>
+                    <span class="card-cat-label" id="card-cat-label">After Dark 18+</span>
+                  </div>
+                  <div class="heat-meter" id="card-heat-meter" aria-label="Heat level"></div>
+                </div>
+
+                <div class="revealed-card-body">
+                  <p class="card-player-tag" id="card-player-tag">For Maya</p>
+                  <blockquote class="card-prompt-text" id="card-prompt-text"></blockquote>
+                  <p class="card-custom-author hidden" id="card-custom-author"></p>
+                </div>
+
+                <div class="card-timer-wrap hidden" id="card-timer-wrap">
+                  <div class="card-timer-bar">
+                    <div class="card-timer-fill" id="card-timer-fill"></div>
+                  </div>
+                  <span class="card-timer-text" id="card-timer-text">60s</span>
+                </div>
+              </article>
+
+              <!-- Active player / Host controls -->
+              <div class="card-controls" id="card-controls-owner">
+                <button type="button" class="btn btn-primary" id="btn-card-done">Completed (+1)</button>
+                <button type="button" class="btn btn-subtle" id="btn-answer-in-chat">Answer in Chat</button>
+                <button type="button" class="btn btn-ghost" id="btn-card-redraw">Redraw</button>
+                <button type="button" class="btn btn-danger-ghost" id="btn-card-skip">Skip (−1)</button>
+              </div>
+
+              <!-- Live Crowd Verdict Voting -->
+              <div class="verdict-bar" id="verdict-bar">
+                <span class="verdict-label">Room verdict:</span>
+                <button type="button" class="verdict-btn" data-vote="believed" id="vote-believed">
+                  🥂 Real <span class="vote-count" id="count-believed">0</span>
+                </button>
+                <button type="button" class="verdict-btn" data-vote="cap" id="vote-cap">
+                  🧢 Cap! <span class="vote-count" id="count-cap">0</span>
+                </button>
+                <button type="button" class="verdict-btn" data-vote="legendary" id="vote-legendary">
+                  🔥 Iconic <span class="vote-count" id="count-legendary">0</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Mobile Chat Drawer Toggle -->
+        <button type="button" class="mobile-chat-fab" id="btn-mobile-chat-toggle">
+          Chat <span class="unread-badge hidden" id="mobile-unread-badge">0</span>
+        </button>
+      </main>
+
+      <!-- Live Game Chat Sidebar -->
+      <aside class="chat-panel game-chat-panel" id="chat-panel-game" aria-label="Live game chat">
+        <div class="chat-header">
+          <div class="chat-title-wrap">
+            <h3 class="chat-title">Live Table Chat</h3>
+            <span class="online-indicator">Live</span>
+          </div>
+          <button type="button" class="btn-icon-close mobile-only" id="btn-close-mobile-chat" aria-label="Close chat">✕</button>
+        </div>
+
+        <div class="chat-messages" id="game-chat-messages"></div>
+        <div class="typing-bar" id="game-typing-bar"></div>
+
+        <div class="quick-reactions" data-reaction-bar>
+          <button type="button" class="react-btn" data-emoji="🔥" title="Fire">🔥</button>
+          <button type="button" class="react-btn" data-emoji="😳" title="Blush">😳</button>
+          <button type="button" class="react-btn" data-emoji="😂" title="Laugh">😂</button>
+          <button type="button" class="react-btn" data-emoji="💀" title="Dead">💀</button>
+          <button type="button" class="react-btn" data-emoji="🥂" title="Cheers">🥂</button>
+          <button type="button" class="react-btn" data-emoji="👀" title="Eyes">👀</button>
+          <button type="button" class="react-btn" data-emoji="❤️‍🔥" title="Heat">❤️‍🔥</button>
+          <button type="button" class="react-btn" data-emoji="🧢" title="Cap">🧢</button>
+        </div>
+
+        <div class="reply-banner hidden" id="reply-banner">
+          <span>Replying directly to the active card</span>
+          <button type="button" id="btn-cancel-reply" aria-label="Cancel card reply">✕</button>
+        </div>
+
+        <form class="chat-form" id="game-chat-form" autocomplete="off">
+          <input type="text" id="game-chat-input" class="chat-input" maxlength="450" placeholder="Drop your reaction or answer…" />
+          <button type="submit" class="btn-send" aria-label="Send message">Send</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       MODAL: ADD CUSTOM CARD
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop hidden" id="modal-custom" role="dialog" aria-modal="true" aria-labelledby="modal-custom-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-custom-title">Slip a Custom Card into the Deck</h3>
+        <button type="button" class="btn-icon-close" data-close-modal="modal-custom" aria-label="Close">✕</button>
+      </div>
+      <form id="custom-card-form" class="modal-form">
+        <div class="segmented full-width" id="custom-type-selector">
+          <button type="button" class="seg-btn active" data-ctype="truth">Truth</button>
+          <button type="button" class="seg-btn" data-ctype="dare">Dare</button>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="custom-card-text">Your Prompt</label>
+          <textarea id="custom-card-text" class="text-input text-area" rows="3" maxlength="240" placeholder="Write something deep, bold, or dangerously honest…" required></textarea>
+        </div>
+        <div class="setting-group">
+          <span class="setting-label">Heat Level</span>
+          <div class="segmented" id="custom-heat-selector">
+            <button type="button" class="seg-btn" data-cheat="1">Mild</button>
+            <button type="button" class="seg-btn" data-cheat="2">Warm</button>
+            <button type="button" class="seg-btn active" data-cheat="3">Spicy</button>
+            <button type="button" class="seg-btn" data-cheat="4">Inferno</button>
+          </div>
+        </div>
+        <label class="checkbox-row" for="custom-card-anon">
+          <input type="checkbox" id="custom-card-anon" checked />
+          <span class="custom-check" aria-hidden="true"></span>
+          <span class="check-label">Keep my identity anonymous</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-custom">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add to Deck</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       MODAL: ROUND HISTORY
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop hidden" id="modal-history" role="dialog" aria-modal="true" aria-labelledby="modal-history-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="modal-history-title">Confession Log</h3>
+        <button type="button" class="btn-icon-close" data-close-modal="modal-history" aria-label="Close">✕</button>
+      </div>
+      <div class="history-list" id="history-list">
+        <p class="empty-state">No rounds finished yet. Spin the bottle to start the archive.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
